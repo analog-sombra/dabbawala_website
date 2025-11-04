@@ -464,6 +464,27 @@ const UserInfoPage = () => {
     localStorage.removeItem("verifiedContact");
   };
 
+  const resetFormStateOnly = () => {
+    setContact("");
+    setUser(null);
+    setAddresses([]);
+    setSelectedAddress(null);
+    setIsSearching(false);
+    setShowAddAddress(false);
+    setSelectedZone(null);
+    setSelectedLocality(null);
+    setAddressText("");
+    setDeliveryCharge(0);
+    setUserOrderCount(0);
+    setSelectedPaymentMethod("ONLINE");
+    // Reset OTP states but keep localStorage for confirmation page
+    setShowOTPField(false);
+    setOtp("");
+    setOtpTimer(0);
+    setIsOtpVerified(false);
+    setStoredOtpData(null);
+  };
+
   const getDeliveryCharge = async (
     addressId: string,
     latitude: string,
@@ -642,24 +663,31 @@ const UserInfoPage = () => {
           delivery: deliveryCharge.toString(),
         });
 
-        // Success - clear cart, store user data, and show success message
+        // Success - clear cart and store user data for confirmation page
         clearCart();
 
-        // Store user data for future use
+        // Store user data for future use and order confirmation
         setUserData({
           user,
           selectedAddress,
           deliveryCharge,
         });
 
-        resetUserForm();
+        // Reset form state but keep store data for confirmation
+        resetFormStateOnly();
 
+        // Calculate total amount for order confirmation
+        const totalOrderAmount = 
+          itemsTotal +
+          deliveryCharge +
+          Math.round(itemsTotal * (parseInt(restaurantInfo.tax) / 100));
+
+        // Navigate immediately to order confirmation page with order details
+        const confirmationUrl = `/order-confirmation?orderId=${orderId}&paymentMethod=${selectedPaymentMethod}&totalAmount=${totalOrderAmount}`;
+        router.push(confirmationUrl);
+        
+        // Show success toast after navigation starts
         toast.success("Order placed successfully!");
-
-        // Navigate back to restaurant or home
-        setTimeout(() => {
-          router.push("/");
-        }, 2000);
 
         return true;
       } else {
@@ -738,7 +766,7 @@ const UserInfoPage = () => {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "",
         amount: Number(orderResponse.order.amount),
         currency: orderResponse.order.currency,
-        name: "DabbaWala",
+        name: "Dabbawala",
         description: `Order from ${restaurantInfo?.name || "Restaurant"}`,
         image: "/logo.png",
         order_id: orderResponse.order.id,
@@ -826,13 +854,13 @@ const UserInfoPage = () => {
             <Link href="/" className="flex items-center gap-2">
               <Image
                 src="/logo.png"
-                alt="DabbaWala Logo"
+                alt="Dabbawala Logo"
                 width={48}
                 height={48}
                 className="h-12 w-auto"
               />
               <span className="text-2xl font-bold">
-                DabbaWala - Complete Order
+                Dabbawala - Complete Order
               </span>
             </Link>
             <div className="flex items-center gap-4">

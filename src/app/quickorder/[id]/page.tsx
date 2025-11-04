@@ -172,14 +172,14 @@ export default function QuickOrderPage() {
                 <div className="flex-shrink-0">
                   <Image
                     src="/logo.png"
-                    alt="DabbaWala Logo"
+                    alt="Dabbawala Logo"
                     width={40}
                     height={40}
                     className="h-10 w-auto"
                   />
                 </div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent">
-                  DabbaWala
+                  Dabbawala
                 </h1>
               </Link>
             </div>

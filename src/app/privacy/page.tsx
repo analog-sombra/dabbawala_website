@@ -24,14 +24,14 @@ export default function PrivacyPage() {
                 <div className="flex-shrink-0">
                   <Image
                     src="/logo.png"
-                    alt="DabbaWala Logo"
+                    alt="Dabbawala Logo"
                     width={40}
                     height={40}
                     className="h-10 w-auto"
                   />
                 </div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent">
-                  DabbaWala
+                  Dabbawala
                 </h1>
               </Link>
             </div>
@@ -471,13 +471,13 @@ export default function PrivacyPage() {
               <div className="flex items-center gap-2 mb-4">
                 <Image
                   src="/logo.png"
-                  alt="DabbaWala Logo"
+                  alt="Dabbawala Logo"
                   width={32}
                   height={32}
                   className="h-8 w-auto"
                 />
                 <h3 className="text-2xl font-bold bg-gradient-to-r from-rose-400 to-pink-400 bg-clip-text text-transparent">
-                  DabbaWala
+                  Dabbawala
                 </h3>
               </div>
               <p className="text-gray-300 mb-6 leading-relaxed">
@@ -677,7 +677,7 @@ export default function PrivacyPage() {
           <div className="border-t border-slate-800 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <p className="text-gray-400 text-sm">
-                © 2024 DabbaWala. All rights reserved. Made with ❤️ for food
+                © 2024 Dabbawala. All rights reserved. Made with ❤️ for food
                 lovers.
               </p>
             </div>

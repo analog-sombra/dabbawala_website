@@ -1081,13 +1081,13 @@ const RestaurentDish = () => {
             <Link href="/" className="flex items-center gap-2">
               <Image
                 src="/logo.png"
-                alt="DabbaWala Logo"
+                alt="Dabbawala Logo"
                 width={32}
                 height={32}
                 className="h-8 w-auto"
               />
               <span className="text-lg font-bold bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent">
-                DabbaWala
+                Dabbawala
               </span>
             </Link>
             <Link
