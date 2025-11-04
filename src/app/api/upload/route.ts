@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
         dimensions: categorySpec.size,
       },
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, message: "Upload failed" },
       { status: 500 }

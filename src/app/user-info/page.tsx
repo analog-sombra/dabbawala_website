@@ -819,7 +819,7 @@ const UserInfoPage = () => {
 
       razorpay.on(
         "payment.failed",
-        function (response: { error: RazorpayError }) {
+        function () {
           toast.error("Payment failed! Please try again.");
           setIsLoading(false);
         }

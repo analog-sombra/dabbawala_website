@@ -1,33 +1,33 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { useOrderStore } from "@/store/orderStore";
 
-// VegNonVeg Component
-const VegNonVeg = ({ vegNonVeg }: { vegNonVeg: boolean }) => {
-  return (
-    <div className="flex items-center justify-center">
-      <div
-        className={`h-4 w-4 rounded border-2 flex items-center justify-center ${
-          vegNonVeg
-            ? "border-green-600 bg-green-50"
-            : "border-red-600 bg-red-50"
-        }`}
-      >
-        <div
-          className={`h-2 w-2 rounded-full ${
-            vegNonVeg ? "bg-green-600" : "bg-red-600"
-          }`}
-        />
-      </div>
-    </div>
-  );
-};
+// // VegNonVeg Component
+// const VegNonVeg = ({ vegNonVeg }: { vegNonVeg: boolean }) => {
+//   return (
+//     <div className="flex items-center justify-center">
+//       <div
+//         className={`h-4 w-4 rounded border-2 flex items-center justify-center ${
+//           vegNonVeg
+//             ? "border-green-600 bg-green-50"
+//             : "border-red-600 bg-red-50"
+//         }`}
+//       >
+//         <div
+//           className={`h-2 w-2 rounded-full ${
+//             vegNonVeg ? "bg-green-600" : "bg-red-600"
+//           }`}
+//         />
+//       </div>
+//     </div>
+//   );
+// };
 
-const OrderConfirmationPage = () => {
+const OrderConfirmationContent = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   
@@ -100,7 +100,7 @@ const OrderConfirmationPage = () => {
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-rose-500 mx-auto mb-4"></div>
           <p className="text-gray-600 font-medium">Loading order details...</p>
           <p className="text-sm text-gray-500 mt-2">
-            If this continues, you'll be redirected to home page.
+            If this continues, you&lsquo;ll be redirected to home page.
           </p>
         </div>
       </div>
@@ -427,7 +427,7 @@ const OrderConfirmationPage = () => {
                 </div>
               </div>
               <p className="text-sm text-orange-700 font-medium">
-                You'll receive updates via SMS on your registered number.
+                You&lsquo;ll receive updates via SMS on your registered number.
               </p>
             </div>
           </div>
@@ -495,6 +495,21 @@ const OrderConfirmationPage = () => {
         </div>
       </main>
     </div>
+  );
+};
+
+const OrderConfirmationPage = () => {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-rose-500 mx-auto mb-4"></div>
+          <p className="text-gray-600 font-medium">Loading order details...</p>
+        </div>
+      </div>
+    }>
+      <OrderConfirmationContent />
+    </Suspense>
   );
 };
 

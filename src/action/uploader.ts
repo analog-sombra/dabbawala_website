@@ -61,7 +61,7 @@ export async function uploadFile(formData: FormData): Promise<UploadResult> {
       fileUrl
     };
 
-  } catch (error) {
+  } catch  {
     // Log error to server console for debugging
     return {
       success: false,

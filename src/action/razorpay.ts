@@ -35,7 +35,7 @@ export async function createRazorpayOrder(orderData: CreateOrderData) {
         receipt: order.receipt,
       },
     };
-  } catch (error) {
+  } catch  {
     return {
       success: false,
       error: 'Failed to create order',
@@ -62,7 +62,7 @@ export async function verifyRazorpayPayment(
     } else {
       return { success: false, message: 'Payment verification failed' };
     }
-  } catch (error) {
+  } catch  {
     return { success: false, message: 'Verification error' };
   }
 }

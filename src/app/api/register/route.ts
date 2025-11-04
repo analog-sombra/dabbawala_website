@@ -115,7 +115,7 @@ export async function POST(request: NextRequest) {
         { status: 200 }
       );
     }
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { message: "Failed to submit registration. Please try again." },
       { status: 500 }
